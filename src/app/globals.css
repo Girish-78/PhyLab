@@ -1,6 +1,24 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-pastel-mint: #a7f3d0;
+  --color-pastel-peach: #fed7aa;
+  --color-pastel-lavender: #ddd6fe;
+  --color-pastel-yellow: #fef08a;
+  --color-pastel-pink: #fbcfe8;
+  --color-pastel-blue: #bfdbfe;
+
+  --color-brutal-dark: #1e293b;
+  --color-brutal-light: #f8fafc;
+  --color-brutal-border: #0f172a;
+
+  --shadow-brutal: 4px 4px 0px 0px rgba(15, 23, 42, 1);
+  --shadow-brutal-lg: 8px 8px 0px 0px rgba(15, 23, 42, 1);
+  --shadow-brutal-active: 2px 2px 0px 0px rgba(15, 23, 42, 1);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
 
 :root {
   --background: #ffffff;
@@ -31,16 +49,14 @@ body {
 }
 
 /* Custom utilities for Neo-brutalism */
-@layer utilities {
-  .brutal-border {
-    @apply border-3 border-brutal-border;
-  }
-  
-  .brutal-card {
-    @apply brutal-border shadow-brutal bg-white rounded-lg p-6;
-  }
-  
-  .brutal-btn {
-    @apply brutal-border shadow-brutal rounded-md px-4 py-2 font-bold bg-pastel-yellow hover:bg-pastel-peach active:shadow-brutal-active transition-all;
-  }
+@utility brutal-border {
+  @apply border-[3px] border-brutal-border;
+}
+
+@utility brutal-card {
+  @apply brutal-border shadow-brutal bg-white rounded-lg p-6;
+}
+
+@utility brutal-btn {
+  @apply brutal-border shadow-brutal rounded-md px-4 py-2 font-bold bg-pastel-yellow hover:bg-pastel-peach active:shadow-brutal-active transition-all;
 }

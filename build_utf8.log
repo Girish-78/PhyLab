@@ -1,0 +1,176 @@
+﻿
+> phylab@0.1.0 build
+> next build
+
+Γû▓ Next.js 16.1.6 (Turbopack)
+
+  Creating an optimized production build ...
+node.exe : Error: 
+Cannot apply unknown 
+utility class 
+`brutal-border`
+At line:1 char:1
++ & "C:\Program Files\
+nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo 
+...
++ ~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~
+    + CategoryInfo    
+          : NotSpeci  
+  fied: (Error: Can   
+ not a...`brutal-b    
+order`:String) []    
+, RemoteException
+    + FullyQualifiedE 
+   rrorId : NativeCo  
+  mmandError
+ 
+    [2m[at 
+onInvalidCandidate (C:
+\Users\GS959\Documents
+\GitHub\PhyLab\node_mo
+dules\tailwindcss\dist
+\lib.js:21:1511)][0m
+    [2m[at Ee (C:\Use
+rs\GS959\Documents\Git
+Hub\PhyLab\node_module
+s\tailwindcss\dist\lib
+.js:16:36740)][0m
+    [2m[at C:\Users\G
+S959\Documents\GitHub\
+PhyLab\node_modules\ta
+ilwindcss\dist\lib.js:
+21:355][0m
+    [2m[at Pr (C:\Use
+rs\GS959\Documents\Git
+Hub\PhyLab\node_module
+s\tailwindcss\dist\lib
+.js:3:1733)][0m
+    [2m[at _ (C:\User
+s\GS959\Documents\GitH
+ub\PhyLab\node_modules
+\tailwindcss\dist\lib.
+js:3:1377)][0m
+    [2m[at Te (C:\Use
+rs\GS959\Documents\Git
+Hub\PhyLab\node_module
+s\tailwindcss\dist\lib
+.js:21:172)][0m
+    [2m[at pn (C:\Use
+rs\GS959\Documents\Git
+Hub\PhyLab\node_module
+s\tailwindcss\dist\lib
+.js:38:294)][0m
+    [2m[at async dn (
+C:\Users\GS959\Documen
+ts\GitHub\PhyLab\node_
+modules\tailwindcss\di
+st\lib.js:38:631)][0m
+    [2m[at async Xr (
+C:\Users\GS959\Documen
+ts\GitHub\PhyLab\node_
+modules\@tailwindcss\n
+ode\dist\index.js:10:3
+417)][0m
+    [2m[at async N (C
+:\Users\GS959\Document
+s\GitHub\PhyLab\node_m
+odules\@tailwindcss\po
+stcss\dist\index.js:10
+:3979)][0m
+
+> Build error occurred
+Error: Turbopack 
+build failed with 1 
+errors:
+./src/app/globals.css
+Error evaluating 
+Node.js code
+CssSyntaxError: 
+tailwindcss: C:\Users\
+GS959\Documents\GitHub
+\PhyLab\src\app\global
+s.css:1:1: Cannot 
+apply unknown utility 
+class `brutal-border`
+    at Input.error (no
+de_modules/postcss/lib
+/input.js:135:16) [C:\
+Users\GS959\Documents\
+GitHub\PhyLab\.next\bu
+ild\chunks\node_module
+s_fe693df6._.js:4651:2
+2]
+    at Root.error (nod
+e_modules/postcss/lib/
+node.js:146:32) [C:\Us
+ers\GS959\Documents\Gi
+tHub\PhyLab\.next\buil
+d\chunks\node_modules_
+fe693df6._.js:928:38]
+    [at Object.Once (C
+:\Users\GS959\Document
+s\GitHub\PhyLab\node_m
+odules\@tailwindcss\po
+stcss\dist\index.js:10
+:6913)]
+    at async 
+LazyResult.runAsync (n
+ode_modules/postcss/li
+b/lazy-result.js:293:1
+1) [C:\Users\GS959\Doc
+uments\GitHub\PhyLab\.
+next\build\chunks\node
+_modules_fe693df6._.js
+:6214:21]
+    at async 
+transform (turbopack:/
+//[turbopack-node]/tra
+nsforms/postcss.ts:70:
+34) [C:\Users\GS959\Do
+cuments\GitHub\PhyLab\
+.next\build\chunks\[ro
+ot-of-the-server]__512
+25daf._.js:146:36]
+    at async run (turb
+opack:///[turbopack-no
+de]/ipc/evaluate.ts:92
+:23) [C:\Users\GS959\D
+ocuments\GitHub\PhyLab
+\.next\build\chunks\[r
+oot-of-the-server]__97
+4941ed._.js:443:31]
+
+Import trace:
+  Client Component 
+Browser:
+    
+./src/app/globals.css 
+[Client Component 
+Browser]
+    
+./src/app/layout.tsx 
+[Server Component]
+
+
+    at async 
+transform (turbopack:/
+//[turbopack-node]/tra
+nsforms/postcss.ts:70:
+34) [C:\Users\GS959\Do
+cuments\GitHub\PhyLab\
+.next\build\chunks\[ro
+ot-of-the-server]__512
+25daf._.js:146:36])
+    at async run (turb
+opack:///[turbopack-no
+de]/ipc/evaluate.ts:92
+:23) [C:\Users\GS959\D
+ocuments\GitHub\PhyLab
+\.next\build\chunks\[r
+oot-of-the-server]__97
+4941ed._.js:443:31])
