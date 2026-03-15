@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Keeping light theme as default since it's Neo-Brutalism Light, but allowing for a dark fallback if needed */
+  :root {
+    --background: #f8fafc;
+    --foreground: #0f172a;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base styles for Neo-brutalism */
+@layer base {
+  button, a {
+    @apply transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-brutal-active;
+  }
+}
+
+/* Custom utilities for Neo-brutalism */
+@layer utilities {
+  .brutal-border {
+    @apply border-3 border-brutal-border;
+  }
+  
+  .brutal-card {
+    @apply brutal-border shadow-brutal bg-white rounded-lg p-6;
+  }
+  
+  .brutal-btn {
+    @apply brutal-border shadow-brutal rounded-md px-4 py-2 font-bold bg-pastel-yellow hover:bg-pastel-peach active:shadow-brutal-active transition-all;
+  }
+}
