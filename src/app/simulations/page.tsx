@@ -1,16 +1,23 @@
 import { SimulationCard } from "@/components/ui/Cards";
 import { Search } from "lucide-react";
+import { supabase } from "@/lib/supabase";
 
-const simulations = [
-  { id: 1, title: "Ohm's Law Explorer", category: "Electricity", color: "bg-pastel-pink" },
-  { id: 2, title: "Projectile Motion", category: "Mechanics", color: "bg-pastel-blue" },
-  { id: 3, title: "Wave Interference", category: "Optics", color: "bg-pastel-yellow" },
-  { id: 4, title: "Pendulum Lab", category: "Mechanics", color: "bg-pastel-mint" },
-  { id: 5, title: "Photoelectric Effect", category: "Modern Physics", color: "bg-pastel-lavender" },
-  { id: 6, title: "Circuit Construction Kit", category: "Electricity", color: "bg-pastel-peach" },
-];
+// Opt out of static rendering to ensure fresh data
+export const dynamic = 'force-dynamic';
 
-export default function SimulationsPage() {
+export default async function SimulationsPage() {
+  // Fetch real simulations from Supabase
+  const { data: simulations, error } = await supabase
+    .from("simulations")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Error fetching simulations:", error);
+  }
+
+  const safeSimulations = simulations || [];
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
       <div className="mb-10 flex flex-col md:flex-row justify-between md:items-end gap-6">
@@ -34,9 +41,25 @@ export default function SimulationsPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-        {simulations.map((s) => (
-          <SimulationCard key={s.id} title={s.title} category={s.category} color={s.color} />
-        ))}
+        {safeSimulations.length === 0 ? (
+          <p className="col-span-full text-center text-gray-500 py-10 font-bold">No simulations added yet. Check back soon!</p>
+        ) : (
+          safeSimulations.map((s, index) => {
+            // Cycle through pastel colors for visual variety
+            const colors = ["bg-pastel-pink", "bg-pastel-blue", "bg-pastel-yellow", "bg-pastel-mint", "bg-pastel-lavender", "bg-pastel-peach"];
+            const color = colors[index % colors.length];
+
+            return (
+              <a key={s.id} href={s.content_url} target="_blank" rel="noopener noreferrer" className="block h-full">
+                <SimulationCard 
+                  title={s.title} 
+                  category={s.category} 
+                  color={color} 
+                />
+              </a>
+            );
+          })
+        )}
       </div>
     </div>
   );
