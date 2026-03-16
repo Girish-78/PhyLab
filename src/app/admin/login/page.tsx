@@ -1,42 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { Lock } from "lucide-react";
-import { supabase } from "@/lib/supabase";
-import { useRouter } from "next/navigation";
+import { login } from "./actions";
 
 export default function AdminLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setLoading(true);
     setError(null);
-
-    // Mocking transition if env variables are not set for demo purposes
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
-      setTimeout(() => {
-        router.push("/admin/dashboard");
-      }, 1000);
-      return;
-    }
-
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
-    if (error) {
-      setError(error.message);
-    } else {
-      router.push("/admin/dashboard");
-    }
     
-    setLoading(false);
+    const formData = new FormData(e.currentTarget);
+    
+    startTransition(async () => {
+      const result = await login(formData);
+      if (result?.error) {
+        setError(result.error);
+      }
+    });
   };
 
   return (
@@ -57,10 +42,11 @@ export default function AdminLogin() {
           </div>
         )}
 
-        <form onSubmit={handleLogin} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label className="block text-sm font-bold mb-2">Email</label>
             <input 
+              name="email"
               type="email" 
               required
               value={email}
@@ -72,6 +58,7 @@ export default function AdminLogin() {
           <div>
             <label className="block text-sm font-bold mb-2">Password</label>
             <input 
+              name="password"
               type="password" 
               required
               value={password}
@@ -82,10 +69,10 @@ export default function AdminLogin() {
           </div>
           <button 
             type="submit" 
-            disabled={loading}
-            className="w-full brutal-btn bg-pastel-blue text-lg mt-4 flex items-center justify-center gap-2"
+            disabled={isPending}
+            className="w-full brutal-btn bg-pastel-blue text-lg mt-4 flex items-center justify-center gap-2 disabled:opacity-50"
           >
-            {loading ? "Authenticating..." : "Login to Dashboard"}
+            {isPending ? "Authenticating..." : "Login to Dashboard"}
           </button>
         </form>
       </div>

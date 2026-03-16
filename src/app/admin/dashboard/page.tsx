@@ -1,16 +1,20 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useTransition } from "react";
 import { PlusCircle, Trash2, Edit, LogOut, UploadCloud } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { supabase } from "@/lib/supabase";
+import { createClient } from "@/utils/supabase/client";
+import { logout } from "./actions";
+
+// Opt out of static rendering to ensure fresh data and fix SSR cookie build errors
+export const dynamic = 'force-dynamic';
 
 export default function AdminDashboard() {
-  const router = useRouter();
+  const supabase = createClient();
   const [activeTab, setActiveTab] = useState<"materials" | "simulations">("materials");
   const [uploadOpen, setUploadOpen] = useState(false);
   const [fileError, setFileError] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [isLoggingOut, startLogoutTransition] = useTransition();
 
   // Form states
   const [title, setTitle] = useState("");
@@ -40,8 +44,9 @@ export default function AdminDashboard() {
   }, [activeTab]);
 
   const handleLogout = () => {
-    // Basic logout redirect (to be expanded with actual auth later)
-    router.push("/admin/login");
+    startLogoutTransition(async () => {
+      await logout();
+    });
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -140,9 +145,10 @@ export default function AdminDashboard() {
           <h1 className="text-3xl font-display font-black tracking-tight">Admin Dashboard</h1>
           <button 
             onClick={handleLogout}
-            className="flex items-center gap-2 text-red-600 font-bold hover:underline underline-offset-4"
+            disabled={isLoggingOut}
+            className="flex items-center gap-2 text-red-600 font-bold hover:underline underline-offset-4 disabled:opacity-50"
           >
-            <LogOut className="w-5 h-5" /> Logout
+            <LogOut className="w-5 h-5" /> {isLoggingOut ? "Logging out..." : "Logout"}
           </button>
         </div>
       </div>
